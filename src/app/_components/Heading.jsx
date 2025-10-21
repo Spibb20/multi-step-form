@@ -1,10 +1,10 @@
-export const Heading = () => {
+export const Heading = ({ title = "Join Us!", description }) => {
   return (
-    <div className="w-full min-h-[129px] flex flex-col gap-2">
-      <img src="/images/logo.png" alt="" width={60} height={60} />
-      <p className="font-bold text-[26px]">Join Us!</p>
-      <p className="text-[#8E8E8E] font-bold text-[18px]">
-        Please provide all current information accurately.
+    <div className="w-full flex flex-col gap-2">
+      <img src="/images/logo.png" alt="Form logo" width={60} height={60} />
+      <h1 className="font-bold text-[26px] text-slate-950">{title}</h1>
+      <p className="text-slate-500 font-medium text-[16px] leading-6">
+        {description ?? "Please provide all current information accurately."}
       </p>
     </div>
   );

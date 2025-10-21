@@ -1,82 +1,87 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "./Button";
 import { Input } from "./Input";
 import { Heading } from "./Heading";
-import { useState, useEffect } from "react";
 
-export const StepOne = (props) => {
-  const { clickHandler } = props;
-
+export const StepOne = ({ clickHandler, formData }) => {
   const [errors, setErrors] = useState({});
-  const [localData, setLocalData] = useState({
-    firstname: "",
-    lastname: "",
-    username: "",
-  });
-
-  useEffect(() => {}, []);
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const firstname = event.target.firstname.value;
-    const lastname = event.target.lastname.value;
-    const username = event.target.username.value;
-    console.log(event);
+    const data = new FormData(event.currentTarget);
+    const firstname = String(data.get("firstname") || "").trim();
+    const lastname = String(data.get("lastname") || "").trim();
+    const username = String(data.get("username") || "").trim();
 
-    let isValid = true;
-    let newErrors = {};
+    const newErrors = {};
 
     if (firstname.length < 2) {
-      newErrors.firstname = "First name too short";
-      isValid = false;
+      newErrors.firstname = "First name must be at least 2 characters.";
     }
 
-    if (!lastname) {
-      newErrors.lastname = "Last name is required";
-      isValid = false;
+    if (lastname.length < 2) {
+      newErrors.lastname = "Last name must be at least 2 characters.";
     }
 
     if (username.length < 4) {
-      newErrors.username = "Username too short";
-      isValid = false;
+      newErrors.username = "Username must be at least 4 characters.";
     }
 
     setErrors(newErrors);
 
-    if (isValid) {
-      {
-        clickHandler();
-      }
+    if (Object.keys(newErrors).length === 0) {
+      clickHandler({ firstname, lastname, username });
     }
   };
 
   return (
-    <div className=" max-w-[480px] w-[480px] min-h-[655px] bg-white shadow-md shadow-gray-400 rounded-[6px] p-8 flex flex-col gap-[40px] border-1 border-black text-black">
-      <div className="max-w-[416px] w-[416px] min-h-[385px] h-[577px]  flex flex-col gap-7 ">
+    <section className="w-full max-w-[480px] min-h-[655px] rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-slate-950 shadow-xl shadow-slate-200/80">
+      <div className="flex h-full flex-col gap-7">
         <Heading />
-        <form
-          onSubmit={handleSubmit}
-          className="w-full min-h-[312px] h-[448px] flex flex-col gap-3 justify-between"
-        >
-          <Input name="firstname" type="text" placeholder="Таны Нэр">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <Input
+            name="firstname"
+            placeholder="Таны нэр"
+            defaultValue={formData.firstname}
+          >
             First Name
           </Input>
           {errors.firstname && (
-            <p className="text-red-500">{errors.firstname}</p>
+            <p className="text-sm text-red-500">{errors.firstname}</p>
           )}
-          <Input name="lastname" type="text" placeholder="Таны Овог">
+
+          <Input
+            name="lastname"
+            placeholder="Таны овог"
+            defaultValue={formData.lastname}
+          >
             Last Name
           </Input>
-          {errors.lastname && <p className="text-red-500">{errors.lastname}</p>}
-          <Input name="username" type="text" placeholder="Хэрэглэгчийн Нэр">
-            UserName
+          {errors.lastname && (
+            <p className="text-sm text-red-500">{errors.lastname}</p>
+          )}
+
+          <Input
+            name="username"
+            placeholder="Хэрэглэгчийн нэр"
+            defaultValue={formData.username}
+          >
+            Username
           </Input>
-          {errors.username && <p className="text-red-500">{errors.username}</p>}
-          <Button btnColor="continue">Continue 1/3 ▶</Button>
+          {errors.username && (
+            <p className="text-sm text-red-500">{errors.username}</p>
+          )}
+
+          <div className="mt-auto pt-4">
+            <Button type="submit" btnColor="continue">
+              Continue 1/3 ▶
+            </Button>
+          </div>
         </form>
       </div>
-    </div>
+    </section>
   );
 };

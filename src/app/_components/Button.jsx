@@ -1,16 +1,26 @@
-export const Button = (props) => {
-  const { clickHandler, children, btnColor, type } = props;
-
-  const color = {
-    continue: "w-full bg-black text-white ",
-    continueSide: "w-[60%] bg-black text-white",
-    back: "w-[35%] bg-white border-1 border-black text-black",
+export const Button = ({
+  clickHandler,
+  children,
+  btnColor = "continue",
+  type = "button",
+  disabled = false,
+}) => {
+  const colors = {
+    continue:
+      "w-full bg-slate-950 text-white hover:bg-slate-700 disabled:bg-slate-400",
+    continueSide:
+      "w-full sm:w-[60%] bg-slate-950 text-white hover:bg-slate-700 disabled:bg-slate-400",
+    back: "w-full sm:w-[35%] bg-white border border-slate-300 text-slate-900 hover:bg-slate-100",
   };
+
   return (
     <button
       type={type}
       onClick={clickHandler}
-      className={` p-2  rounded-md hover:bg-[#8E8E8E] cursor-pointer ${color[btnColor]}`}
+      disabled={disabled}
+      className={`rounded-lg px-4 py-2.5 font-semibold transition cursor-pointer disabled:cursor-not-allowed ${
+        colors[btnColor] ?? colors.continue
+      }`}
     >
       {children}
     </button>

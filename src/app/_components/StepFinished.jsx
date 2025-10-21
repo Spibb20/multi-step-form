@@ -1,15 +1,18 @@
-export const StepFinished = () => {
+import { Button } from "./Button";
+import { Heading } from "./Heading";
+
+export const StepFinished = ({ restartForm }) => {
   return (
-    <div className=" max-w-[480px] w-[480px] min-h-fit bg-white shadow-md shadow-gray-400 rounded-[6px] p-8 flex flex-col gap-[40px] border-1 border-black text-black">
-      <div className="max-w-[416px] w-[416px] min-h-full flex flex-col gap-7 ">
-        <div className="w-full min-h-[129px] flex flex-col gap-2">
-          <img src="/images/logo.png" alt="" width={60} height={60} />
-          <p className="font-bold text-[26px]">You're All Set</p>
-          <p className="text-[#8E8E8E] text-[18px]">
-            We have recieved your submission. Thank you!
-          </p>
-        </div>
+    <section className="w-full max-w-[480px] rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-slate-950 shadow-xl shadow-slate-200/80">
+      <div className="flex flex-col gap-8">
+        <Heading
+          title="You're All Set"
+          description="We have received your submission. Thank you!"
+        />
+        <Button clickHandler={restartForm} btnColor="continue">
+          Fill Again
+        </Button>
       </div>
-    </div>
+    </section>
   );
 };
